@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>PS4 12.52 Exploit Stabilizer</title>
+    <style>
+        body { background: #000; color: #00d4ff; font-family: sans-serif; text-align: center; }
+        .box { border: 1px solid #00d4ff; padding: 20px; margin: 50px auto; width: 80%; border-radius: 10px; }
+        #status { font-weight: bold; color: #fff; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>مُحسّن استقرار 12.52</h1>
+        <p>استخدم هذا المضيف لتقليل انطفاء الجهاز (Kernel Panic)</p>
+        <button onclick="optimizeAndRun()" style="padding:15px; background:#00d4ff; border:none; border-radius:5px; cursor:pointer;">بدء التثبيت</button>
+        <div id="status">جاهز...</div>
+    </div>
+
+<script>
+    async function optimizeAndRun() {
+        const status = document.getElementById('status');
+        status.innerText = "جاري تنظيف الذاكرة (Memory Spraying)...";
+        
+        // حجز كتل ذاكرة منظمة لتقليل فرص التصادم
+        let mem = [];
+        for(let i=0; i<350; i++) {
+            mem.push(new Uint32Array(1024 * 256));
+        }
+
+        await new Promise(r => setTimeout(r, 2000));
+        status.innerText = "تم تثبيت الذاكرة. جاري تشغيل الثغرة...";
+        
+        // تفريغ بسيط للسماح للثغرة بالدخول
+        mem = null;
+
+        // استدعاء ملف الثغرة الأصلي
+        var s = document.createElement('script');
+        s.src = "exploit.js"; // يجب أن يكون ملف الثغرة في نفس المسار
+        document.body.appendChild(s);
+    }
+</script>
+</body>
+</html>
